@@ -1459,12 +1459,12 @@ function chips(){
  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const n=+b.id.slice(1);sel.has(n)?sel.delete(n):sel.add(n);if(!sel.size)sel.add(n);chips();poolInfo()});
 }
 let src="alle";
-const SRC=[["alle","Alle kilder"],["canvas","Bare Canvas-tester"],["egne","Bare egne spørsmål"]];
+const SRC=[["alle","Alle kilder"],["canvas","Alle Canvas-tester"],["frivillig","Frivillig test"],["modul","Modultester"],["egne","Egne spørsmål"]];
 function srcChips(){
  $("src").innerHTML=SRC.map(([k,t])=>`<button class="chip" data-s="${k}" aria-pressed="${src===k}">${t}</button>`).join("");
  $("src").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{src=b.dataset.s;srcChips();poolInfo()});
 }
-const srcOk=i=>src==="alle"||(src==="canvas")===!!Q[i][5];
+const srcOk=i=>{const t=Q[i][5]||"";return src==="alle"||(src==="canvas"&&!!t)||(src==="frivillig"&&/frivillig/.test(t))||(src==="modul"&&/modultest/.test(t))||(src==="egne"&&!t)};
 const ids=f=>Q.map((_,i)=>i).filter(i=>sel.has(Q[i][0])&&srcOk(i)&&f(i));
 function poolInfo(){
  const all=ids(()=>true).length,wr=ids(i=>res[i]===0).length,nw=ids(i=>res[i]===undefined).length;
